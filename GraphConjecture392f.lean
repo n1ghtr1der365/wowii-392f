@@ -1670,7 +1670,7 @@ private lemma sum_matching_disjoint_le {ι : Type u} [Fintype ι] [DecidableEq �
 open scoped Classical in
 /--
 **Written on the Wall II — Conjecture 392f (for all graphs with `δ(G) ≥ 2`):**
-For every finite simple connected graph `G` on `n > 2` vertices with minimum degree `≥ 2`,
+For every finite simple graph `G` with minimum degree `≥ 2`,
 $$\gamma_2(G) \le \mu(G) + \mu(G[N(A_2)]) + |\{v : |N(v) \cap N(A_\delta)| = 1\}|.$$
 -/
 theorem conjecture392f_of_minDegree_ge_two (G : SimpleGraph α) [DecidableRel G.Adj]

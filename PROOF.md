@@ -20,7 +20,7 @@ $$\gamma_2(G) \le \mu(G) + \mu(G[N(A_2)]) + |X|.$$
 2. **The $\delta(G) = 2$ obstruction:** When $\delta(G) = 2$, a vertex $v \in A_2 \cap C$ with no neighbors in $S$ has $\deg_C(v) = 2$. In an arbitrary maximum cut $(P, Q)$, $v$ could end up with 1 neighbor in $P$ and 1 in $Q$, failing to be 2-dominated by $S \cup Q$ or $S \cup P$.
 3. **Key breakthrough:** We must force every $v \in A_2 \cap C$ to have *both* neighbors on the opposite side — placing $A_2 \cap C$ in $Q$ and $N(A_2) \cap C$ in $P$. Two obstacles arise:
    - What if $N(A_2) \cap C$ has internal edges? Then we take a **maximum matching $M_C$ of $G[N(A_2) \cap C]$** and commit its $2|M_C|$ endpoints $U = V(M_C)$ directly into $D_C$! Each matched edge contributes $2 = \lfloor 2/2 \rfloor + 1$ vertices — paid for by $+1$ from $|M_C|$ in $\mu(G[N(A_2)])$.
-   - After deleting $U$, the leftover set $I = N(A_2) \cap (C \setminus U)$ is **independent** in $G$ (and disjoint from $A_2 \cap (C \setminus U)$). On $H = G[C \setminus U]$ with external domination count $s(v) = |N_G(v) \cap (S \cup U)|$, we lock $I \subseteq P$ and $A_2' = A_2 \cap V(H) \subseteq Q$, and partition the remaining vertices $W = V(H) \setminus (A_2' \cup I)$ into $W_0 \sqcup W_1$ maximizing a lexicographic potential $\Phi(W_0)$ that first ensures every $x \in I$ with $\deg_{A_2'}(x) + s(x) = 1$ has a neighbor in $W_1$, and second maximizes the cut $e_H(P, Q)$.
+   - After deleting $U$ and any degree-2 vertices $A_{2,\text{sat}} \subseteq A_2 \cap (C \setminus U)$ already 2-dominated by $S \cup U$, let $R = (C \setminus U) \setminus A_{2,\text{sat}}$ and $H = G[R]$. Then $I = N(A_2) \cap R$ is **independent** in $H$ and disjoint from $A_2' = A_2 \cap R$. Locking $I \subseteq P$ and $A_2' \subseteq Q$, we partition $W = R \setminus (A_2' \cup I)$ into $W_0 \sqcup W_1$ maximizing a lexicographic potential $\Phi(W_0)$ that first ensures every $x \in I$ with $\deg_{A_2'}(x) + s(x) = 1$ has a neighbor in $W_1$, and second maximizes the cut $e_H(P, Q)$.
 
 ---
 
@@ -36,13 +36,15 @@ We construct $D = S \cup \bigcup_{C \in \mathcal{C}(G - S)} D_C$, where each $D_
 Since the components $C$ are pairwise disjoint, $\bigcup_C M_C$ is a valid matching in $G[N(A_2)]$, so $\sum_C |M_C| \le \mu(G[N(A_2)])$, and $\sum_C |X \cap C| \le |X|$. Summing over $C$ immediately yields $\gamma_2(G) \le |D| \le \mu(G) + \mu(G[N(A_2)]) + |X|$.
 
 ### Step 2: Maximum-Matching Reduction and Reduction to `phi_partition_bound`
-Fix a component $C$ of $G - S$. Let $M_C$ be a maximum matching of $G[N(A_2) \cap C]$, let $U = V(M_C) \subseteq N(A_2) \cap C$ (so $|U| = 2|M_C|$), and let $H = G[C \setminus U]$ with external domination count $s(v) = |N_G(v) \cap (S \cup U)|$.
+Fix a component $C$ of $G - S$. Let $M_C$ be a maximum matching of $G[N(A_2) \cap C]$, let $U = V(M_C) \subseteq N(A_2) \cap C$ (so $|U| = 2|M_C|$), and for each $v \in C \setminus U$ let $s(v) = |N_G(v) \cap (S \cup U)|$ be its external domination count.
 
-Set $A_2' = A_2 \cap V(H)$ and $I = N(A_2) \cap V(H)$. (If $\delta(G) \ge 3$, then $A_2 = \emptyset$, $M_C = \emptyset$, $A_2' = I = \emptyset$, and `phi_partition_bound` reduces directly to a standard maximum cut!)
+First remove the set $A_{2,\text{sat}} = \{v \in A_2 \cap (C \setminus U) : s(v) = 2\}$ of degree-2 vertices that are already 2-dominated by $S \cup U$ (so they never need to be added to $D_C$), and let $R = (C \setminus U) \setminus A_{2,\text{sat}}$ and $H = G[R]$.
+
+Set $A_2' = A_2 \cap R$ and $I = N(A_2) \cap R$. (If $\delta(G) \ge 3$, then $A_2 = \emptyset$, $M_C = \emptyset$, $A_{2,\text{sat}} = A_2' = I = \emptyset$, and `phi_partition_bound` reduces directly to a standard maximum cut!)
 - Because $M_C$ is maximum in $G[N(A_2) \cap C]$, $I$ is **independent** in $H$.
-- Any two adjacent vertices of $A_2$ both lie in $N(A_2)$, so independence of $I$ implies $A_2'$ and $I$ are **disjoint** and every neighbor in $H$ of $u \in A_2'$ lies in $I$.
-- Every $v \in V(H)$ has $\deg_H(v) + s(v) = \deg_G(v) \ge 2$, and every $v \notin A_2'$ has $\deg_H(v) + s(v) \ge 3$.
-- Every $x \in I$ has a neighbor in $A_2$ (either in $A_2'$ or in $S \cup U$), so $\deg_{A_2'}(x) + s(x) \ge 1$.
+- Every $u \in A_2'$ has $\deg_G(u) = 2$ and $s(u) \le 1$, so $\deg_H(u) \ge 1$ (note that no neighbor of $u$ can lie in $A_{2,\text{sat}}$, since every vertex in $A_{2,\text{sat}}$ has both of its neighbors in $S \cup U$). Hence $u$ has a neighbor in $I$; since $I$ is independent, $u \notin I$. Therefore $A_2'$ and $I$ are **disjoint**, and every neighbor in $H$ of $u \in A_2'$ lies in $I$.
+- Every $v \in R$ has $\deg_H(v) + s(v) = \deg_G(v) \ge 2$ (again because vertices of $A_{2,\text{sat}}$ have no neighbors in $R$), and every $v \in R \setminus A_2'$ has $\deg_H(v) + s(v) \ge 3$.
+- Every $x \in I$ has a neighbor in $A_2$ (which lies in $A_2' \cup S \cup U$, since $A_{2,\text{sat}}$ has no neighbors in $R$), so $\deg_{A_2'}(x) + s(x) \ge 1$.
 
 ### Step 3: The $\Phi$-Maximizing Partition (`phi_partition_bound`)
 Let $W = V(H) \setminus (A_2' \cup I)$, $I_1 = \{x \in I : \deg_{A_2'}(x) + s(x) = 1\}$, and $M = |V(H)|^2 + 1$.
