@@ -50,14 +50,14 @@ automation:
     - method: "agent"
       models: ["Antigravity"]
       framework: "Antigravity"
-      tool_setup: "Human-guided AI-assisted mathematical discovery, Python/SAT/SA conjecture exploration, and Lean 4.33.1 formalization compiled via Lake."
+      tool_setup: "Human-guided AI-assisted mathematical discovery, Python/SAT/SA conjecture exploration, and Lean 4.35.0-rc2 formalization compiled via Lake."
       cost:
         wall_time: "approx. 6 hours"
         spend_usd: "subscription-based"
         hardware: "local machine"
       prompting_notes: "Iterative human-in-the-loop proof discovery: starting from Tutte-Berge + maximum cut for delta >= 3, discovering the N(A_2) matching reduction and Phi-maximizing constrained partition to close delta = 2, then formalizing Tutte-Berge and the full proof in Lean 4."
   spend_usd: "subscription-based"
-  notes: "All Lean 4 proofs were kernel-checked with Lean 4.33.1 (0 errors, 0 warnings, 0 sorry, no linter suppressions, no maxHeartbeats overrides)."
+  notes: "All Lean 4 proofs were kernel-checked with Lean 4.35.0-rc2 (0 errors, 0 warnings, 0 sorry, no linter suppressions, no maxHeartbeats overrides)."
 
 fidelity:
   divergences: "none known; Challenge.lean reproduces SimpleGraph.IsKDominating, SimpleGraph.kDominationNumber, and SimpleGraph.matchingNumber verbatim from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/{Domination,Matching}.lean and states the exact inequality of FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean under the hypothesis 2 <= G.minDegree."
@@ -66,7 +66,7 @@ review:
   status: "self-assessed"
   reviewers:
     - "n1ghtr1der365"
-  notes: "Verified zero sorry, zero warnings, and standard axioms only via Lean 4.33.1 lake build."
+  notes: "Verified zero sorry, zero warnings, and standard axioms only via Lean 4.35.0-rc2 lake build."
 
 alignment:
   namespace: "WrittenOnTheWallII.GraphConjecture392f"

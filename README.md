@@ -1,6 +1,6 @@
 # Formal Proof of WOWII Conjecture 392f for $\delta(G) \ge 2$
 
-This repository contains a complete, self-contained, kernel-verified Lean 4 (`v4.33.1`) formal proof of **Written on the Wall II — Conjecture 392f** (`WrittenOnTheWallII.GraphConjecture392f` in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean)) for **all finite simple graphs with minimum degree $\delta(G) \ge 2$**:
+This repository contains a complete, self-contained, kernel-verified Lean 4 (`v4.35.0-rc2`) formal proof of **Written on the Wall II — Conjecture 392f** (`WrittenOnTheWallII.GraphConjecture392f` in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean)) for **all finite simple graphs with minimum degree $\delta(G) \ge 2$**:
 
 ```lean
 theorem conjecture392f.variants.minDegree_ge_two (G : SimpleGraph α) [DecidableRel G.Adj]
@@ -57,7 +57,6 @@ See [`PROOF.md`](PROOF.md) for the full mathematical exposition and discovery st
 - `Challenge.lean` — Advertised theorem statement and verbatim definitions (`IsKDominating`, `kDominationNumber`, `matchingNumber`) for Palomar Comparator.
 - `GraphConjecture392f.lean` — Complete self-contained Lean 4 proof (Tutte–Berge + $\Phi$-partition + component bound + main theorem).
 - `Solution.lean` — Exports the proved declarations matching `Challenge.lean`.
-- `TutteBerge.lean` — Standalone extract of the Lovász (1975) Tutte–Berge formalization.
 - `PROOF.md` — Full human-readable mathematical proof and notes on the remaining $\delta(G) = 1$ case.
 - `comparator.json`, `formalization.yaml` — Palomar Registry verification metadata.
 
