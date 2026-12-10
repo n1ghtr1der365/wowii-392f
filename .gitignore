@@ -1,6 +1,7 @@
 .lake/
-EXPLAINER.md
 *.olean
 *.ilean
 *.trace
 __pycache__/
+*.pyc
+EXPLAINER.*

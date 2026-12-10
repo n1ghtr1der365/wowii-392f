@@ -1,18 +1,22 @@
-import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Combinatorics.SimpleGraph.Matching
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Data.Finset.Sym
-import Mathlib.Data.Sym.Sym2
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Data.Finset.Sym
+public import Mathlib.Data.Sym.Sym2
+
+@[expose] public section
 
 /-!
 # Written on the Wall II - Conjecture 392f (Proof for `2 ≤ G.minDegree`)
 
 This file gives a complete, self-contained, 0-`sorry` Lean 4 proof of
-`WrittenOnTheWallII.GraphConjecture392f` for all finite simple connected graphs `G`
-on `n > 2` vertices with minimum degree `δ(G) ≥ 2`:
+`WrittenOnTheWallII.GraphConjecture392f.conjecture392f.variants.minDegree_ge_two`:
+for every finite simple graph `G` with minimum degree `δ(G) ≥ 2`,
 $$\gamma_2(G) \le \mu(G) + \mu(G[N(A_2)]) + |\{v : |N(v) \cap N(A_\delta)| = 1\}|.$$
 
 The proof combines:
@@ -22,7 +26,26 @@ The proof combines:
    valid 2-dominating sets `Q` and `P ∪ W_bad` with `W_bad ⊆ X ∩ C`.
 -/
 
-set_option linter.unusedSectionVars false
+namespace SimpleGraph
+
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+/-- A set `D` is `k`-dominating for `G` if every vertex outside `D` has at least `k`
+neighbours in `D`. -/
+def IsKDominating (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) (D : Finset α) : Prop :=
+  ∀ v ∉ D, k ≤ (D.filter (G.Adj v)).card
+
+/-- The `k`-domination number of `G`: the minimum size of a `k`-dominating set. -/
+noncomputable def kDominationNumber (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) : ℕ :=
+  sInf {n | ∃ D : Finset α, G.IsKDominating k D ∧ D.card = n}
+
+open scoped Classical in
+/-- `matchingNumber G` is the size of a maximum matching of `G`. -/
+noncomputable def matchingNumber (G : SimpleGraph α) [DecidableRel G.Adj] : ℝ :=
+  let matchings := { M : Subgraph G | M.IsMatching }
+  sSup (Set.image (fun M => (M.edgeSet.toFinset.card : ℝ)) matchings)
+
+end SimpleGraph
 
 open Finset SimpleGraph
 
@@ -32,27 +55,10 @@ universe u
 
 variable {α : Type u} [Fintype α] [DecidableEq α]
 
-/-! ## Part 1: Exact Definitions Matching `FormalConjecturesForMathlib` -/
-
-/-- A set `D` is `k`-dominating for `G` if every vertex outside `D` has at least `k`
-neighbours in `D`. (Matches `SimpleGraph.IsKDominating` in `FormalConjecturesForMathlib`.) -/
-def IsKDominating (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) (D : Finset α) : Prop :=
-  ∀ v ∉ D, k ≤ (D.filter (G.Adj v)).card
-
-/-- The `k`-domination number of `G`. (Matches `SimpleGraph.kDominationNumber`.) -/
-noncomputable def kDominationNumber (G : SimpleGraph α) [DecidableRel G.Adj] (k : ℕ) : ℕ :=
-  sInf {n | ∃ D : Finset α, IsKDominating G k D ∧ D.card = n}
-
-lemma kDominationNumber_le_of_isKDominating (G : SimpleGraph α) [DecidableRel G.Adj] {k : ℕ}
-    {D : Finset α} (hD : IsKDominating G k D) : kDominationNumber G k ≤ D.card :=
+omit [Fintype α] [DecidableEq α] in
+private lemma kDominationNumber_le_of_isKDominating (G : SimpleGraph α) [DecidableRel G.Adj]
+    {k : ℕ} {D : Finset α} (hD : G.IsKDominating k D) : G.kDominationNumber k ≤ D.card :=
   Nat.sInf_le ⟨D, hD, rfl⟩
-
-open scoped Classical in
-/-- `matchingNumber G` is the size of a maximum matching of `G` in `ℝ`.
-(Matches `SimpleGraph.matchingNumber` in `FormalConjecturesForMathlib`.) -/
-noncomputable def matchingNumber (G : SimpleGraph α) [DecidableRel G.Adj] : ℝ :=
-  let matchings := { M : Subgraph G | M.IsMatching }
-  sSup (Set.image (fun M => (M.edgeSet.toFinset.card : ℝ)) matchings)
 
 /-! ## Part 2: Edge-Matchings & Tutte–Berge Formula (Lovász 1975) -/
 
@@ -66,11 +72,13 @@ def IsCovered (M : Finset (Sym2 α)) (v : α) : Prop :=
 noncomputable def coveredSet (M : Finset (Sym2 α)) : Finset α :=
   by classical exact M.biUnion Sym2.toFinset
 
+omit [Fintype α] in
 lemma mem_coveredSet_iff (M : Finset (Sym2 α)) (v : α) :
     v ∈ coveredSet M ↔ IsCovered M v := by
   classical
   simp only [coveredSet, Finset.mem_biUnion, Sym2.mem_toFinset, IsCovered]
 
+omit [Fintype α] in
 lemma card_coveredSet (G : SimpleGraph α) {M : Finset (Sym2 α)} (hM : IsEdgeMatching G M) :
     (coveredSet M).card = 2 * M.card := by
   classical
@@ -104,9 +112,11 @@ lemma matchingNumNat_bddAbove (G : SimpleGraph α) :
   have := card_le_half_of_isEdgeMatching G hM
   omega
 
+omit [Fintype α] [DecidableEq α] in
 lemma isEdgeMatching_empty (G : SimpleGraph α) : IsEdgeMatching G ∅ :=
   ⟨by simp, by simp⟩
 
+omit [Fintype α] [DecidableEq α] in
 lemma matchingNumNat_nonempty (G : SimpleGraph α) :
     ({k : ℕ | ∃ M : Finset (Sym2 α), IsEdgeMatching G M ∧ M.card = k}).Nonempty :=
   ⟨0, ∅, isEdgeMatching_empty G, rfl⟩
@@ -119,10 +129,12 @@ lemma exists_max_matching (G : SimpleGraph α) :
     ∃ M : Finset (Sym2 α), IsEdgeMatching G M ∧ M.card = matchingNumNat G :=
   Nat.sSup_mem (matchingNumNat_nonempty G) (matchingNumNat_bddAbove G)
 
+omit [Fintype α] [DecidableEq α] in
 lemma isEdgeMatching_subset (G : SimpleGraph α) {M M' : Finset (Sym2 α)}
     (hM : IsEdgeMatching G M) (hsub : M' ⊆ M) : IsEdgeMatching G M' :=
   ⟨fun e he => hM.1 e (hsub he), fun e₁ he₁ e₂ he₂ => hM.2 e₁ (hsub he₁) e₂ (hsub he₂)⟩
 
+omit [Fintype α] in
 lemma isEdgeMatching_insert (G : SimpleGraph α) {M : Finset (Sym2 α)} {u v : α}
     (hM : IsEdgeMatching G M) (hadj : G.Adj u v)
     (hu : ¬ IsCovered M u) (hv : ¬ IsCovered M v) :
@@ -146,6 +158,7 @@ lemma isEdgeMatching_insert (G : SimpleGraph α) {M : Finset (Sym2 α)} {u v : �
       · exact hv ⟨e₁, h₁, hx1⟩
     · exact hM.2 e₁ h₁ e₂ h₂
 
+omit [Fintype α] [DecidableEq α] in
 lemma exists_unique_partner (G : SimpleGraph α) {M : Finset (Sym2 α)} (hM : IsEdgeMatching G M)
     {v : α} (hv : IsCovered M v) :
     ∃! w : α, s(v, w) ∈ M := by
@@ -494,6 +507,7 @@ def sym2Emb {β : Type u} {G' : SimpleGraph β} {G : SimpleGraph α} (f : G' ↪
     Sym2 β ↪ Sym2 α :=
   ⟨Sym2.map f, Sym2.map.injective f.injective⟩
 
+omit [Fintype α] [DecidableEq α] in
 lemma isEdgeMatching_map_emb {β : Type u} [Fintype β] [DecidableEq β]
     {G' : SimpleGraph β} {G : SimpleGraph α} (f : G' ↪g G)
     {M : Finset (Sym2 β)} (hM : IsEdgeMatching G' M) :
@@ -910,6 +924,7 @@ variable {γ : Type u} [Fintype γ] [DecidableEq γ]
 def cutSize (H : SimpleGraph γ) [DecidableRel H.Adj] (P Q : Finset γ) : ℕ :=
   ∑ u ∈ P, (Q.filter (H.Adj u)).card
 
+omit [Fintype γ] [DecidableEq γ] in
 lemma cutSize_symm (H : SimpleGraph γ) [DecidableRel H.Adj] (P Q : Finset γ) :
     cutSize H P Q = cutSize H Q P := by
   simp only [cutSize, Finset.card_filter]
@@ -920,6 +935,7 @@ lemma cutSize_symm (H : SimpleGraph γ) [DecidableRel H.Adj] (P Q : Finset γ) :
   · have h' : ¬ H.Adj v u := fun hv => h (H.adj_symm hv)
     simp [h, h']
 
+omit [Fintype γ] in
 lemma cutSize_move_from_P (H : SimpleGraph γ) [DecidableRel H.Adj]
     {P Q : Finset γ} {w : γ} (hwP : w ∈ P) (hdisj : Disjoint P Q) :
     cutSize H (P.erase w) (insert w Q) + (Q.filter (H.Adj w)).card =
@@ -956,6 +972,7 @@ lemma cutSize_move_from_P (H : SimpleGraph γ) [DecidableRel H.Adj]
   rw [h1, h2, h3]
   omega
 
+omit [Fintype γ] in
 lemma cutSize_move_from_Q (H : SimpleGraph γ) [DecidableRel H.Adj]
     {P Q : Finset γ} {w : γ} (hwQ : w ∈ Q) (hdisj : Disjoint P Q) :
     cutSize H (insert w P) (Q.erase w) + (P.filter (H.Adj w)).card =
@@ -1593,6 +1610,7 @@ private lemma component_dom_bound (G : SimpleGraph α) [DecidableRel G.Adj]
     omega
   exact ⟨MC, DC, hMC, hMC_verts, hDC_sub, hDC_dom, hDC_card⟩
 
+omit [Fintype α] in
 open scoped Classical in
 /-- Disjoint matchings inside `T` have total size at most `matchingNumNat (G.induce T)`. -/
 private lemma sum_matching_disjoint_le {ι : Type u} [Fintype ι] [DecidableEq ι]
@@ -1656,7 +1674,7 @@ For every finite simple connected graph `G` on `n > 2` vertices with minimum deg
 $$\gamma_2(G) \le \mu(G) + \mu(G[N(A_2)]) + |\{v : |N(v) \cap N(A_\delta)| = 1\}|.$$
 -/
 theorem conjecture392f_of_minDegree_ge_two (G : SimpleGraph α) [DecidableRel G.Adj]
-    (_h : G.Connected) (_hn : 2 < Fintype.card α) (hδ : 2 ≤ G.minDegree) :
+    (hδ : 2 ≤ G.minDegree) :
     let Ad := Finset.univ.filter fun v => G.degree v = G.minDegree
     let A2 := Finset.univ.filter fun v => G.degree v = 2
     let N : Finset α → Finset α := fun S => Finset.univ.filter fun v => ∃ u ∈ S, G.Adj u v
@@ -1798,4 +1816,28 @@ theorem conjecture392f_of_minDegree_ge_two (G : SimpleGraph α) [DecidableRel G.
 
 end Wowii392f
 
-#print axioms Wowii392f.conjecture392f_of_minDegree_ge_two
+namespace WrittenOnTheWallII.GraphConjecture392f
+
+open SimpleGraph
+
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+open scoped Classical in
+/--
+WOWII [Conjecture 392f](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)
+for graphs of minimum degree at least 2:
+
+For any finite simple graph $G$ with $\delta(G) \ge 2$,
+$$\gamma_2(G) \le \mu(G) + \mu(G[N(A_2)]) + |\{v : |N(v) \cap N(A_\delta)| = 1\}|.$$
+-/
+theorem conjecture392f.variants.minDegree_ge_two (G : SimpleGraph α) [DecidableRel G.Adj]
+    (hδ : 2 ≤ G.minDegree) :
+    let Ad := Finset.univ.filter fun v => G.degree v = G.minDegree
+    let A2 := Finset.univ.filter fun v => G.degree v = 2
+    let N : Finset α → Finset α := fun S => Finset.univ.filter fun v => ∃ u ∈ S, G.Adj u v
+    let X := Finset.univ.filter fun v => (G.neighborFinset v ∩ N Ad).card = 1
+    (G.kDominationNumber 2 : ℝ) ≤
+      G.matchingNumber + (G.induce (↑(N A2) : Set α)).matchingNumber + X.card :=
+  Wowii392f.conjecture392f_of_minDegree_ge_two G hδ
+
+end WrittenOnTheWallII.GraphConjecture392f

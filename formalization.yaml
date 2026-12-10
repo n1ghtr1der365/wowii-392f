@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II - Conjecture 392f (Minimum Degree at Least 2)"
+  description: >-
+    A complete, self-contained Lean 4 proof of Written on the Wall II Conjecture 392f
+    for all finite simple graphs G with minimum degree at least 2:
+    gamma_2(G) <= mu(G) + mu(G[N(A_2)]) + |{v : |N(v) cap N(A_delta)| = 1}|.
+    The proof includes a self-contained formalization of the Tutte-Berge formula
+    (Lovasz 1975), a maximum-matching reduction on G[N(A_2) cap C] for each component C
+    of G - S, and a Phi-maximizing constrained partition of the remaining vertices
+    yielding two valid 2-dominating sets Q and P union W_bad with W_bad subseteq X cap C.
+    This strictly strengthens the delta(G) >= 3 case to all delta(G) >= 2 and does not
+    require connectedness or n > 2.
+  authors:
+    - "n1ghtr1der365"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "n1ghtr1der365"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C70"]
+
+sources:
+  - title: "Tutte-Berge + Phi-partition proof of WOWII Conjecture 392f for delta(G) >= 2"
+    type: "original-proof"
+    relationship: "other"
+    note: "First formalization and proof settling WOWII Conjecture 392f for all finite graphs with minimum degree at least 2."
+  - title: "Formal Conjectures: WrittenOnTheWallII.GraphConjecture392f.conjecture392f"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/3ec2912/FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "background"
+    license: "Apache-2.0"
+    note: "Statement of the open conjecture targeted by this variant proof."
+
+status:
+  scope: >-
+    Fully proves WrittenOnTheWallII.GraphConjecture392f.conjecture392f.variants.minDegree_ge_two
+    for all finite simple graphs G with 2 <= G.minDegree (without requiring G.Connected or
+    2 < Fintype.card alpha). The delta(G) = 1 case of the full conjecture remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Antigravity"]
+      framework: "Antigravity"
+      tool_setup: "Human-guided AI-assisted mathematical discovery, Python/SAT/SA conjecture exploration, and Lean 4.33.1 formalization compiled via Lake."
+      cost:
+        wall_time: "approx. 6 hours"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Iterative human-in-the-loop proof discovery: starting from Tutte-Berge + maximum cut for delta >= 3, discovering the N(A_2) matching reduction and Phi-maximizing constrained partition to close delta = 2, then formalizing Tutte-Berge and the full proof in Lean 4."
+  spend_usd: "subscription-based"
+  notes: "All Lean 4 proofs were kernel-checked with Lean 4.33.1 (0 errors, 0 warnings, 0 sorry, no linter suppressions, no maxHeartbeats overrides)."
+
+fidelity:
+  divergences: "none known; Challenge.lean reproduces SimpleGraph.IsKDominating, SimpleGraph.kDominationNumber, and SimpleGraph.matchingNumber verbatim from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/{Domination,Matching}.lean and states the exact inequality of FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean under the hypothesis 2 <= G.minDegree."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "n1ghtr1der365"
+  notes: "Verified zero sorry, zero warnings, and standard axioms only via Lean 4.33.1 lake build."
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture392f"
+  statements:
+    - source: "FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean: conjecture392f (variant 2 <= G.minDegree)"
+      lean: "WrittenOnTheWallII.GraphConjecture392f.conjecture392f.variants.minDegree_ge_two"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves the exact inequality for all finite simple graphs with minimum degree at least 2."
+
+acknowledgements: "Google DeepMind Formal Conjectures authors, Ermelinda DeLaVina (Written on the Wall II), Laszlo Lovasz (1975 proof of Tutte-Berge), and the Lean 4 and Mathlib communities."

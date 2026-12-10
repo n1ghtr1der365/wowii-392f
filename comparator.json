@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["WrittenOnTheWallII.GraphConjecture392f.conjecture392f.variants.minDegree_ge_two"],
+  "definition_names": [
+    "SimpleGraph.IsKDominating",
+    "SimpleGraph.kDominationNumber",
+    "SimpleGraph.matchingNumber"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
