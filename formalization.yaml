@@ -27,7 +27,13 @@ sources:
   - title: "Tutte-Berge + Phi-partition proof of WOWII Conjecture 392f for delta(G) >= 2"
     type: "original-proof"
     relationship: "other"
-    note: "First formalization and proof settling WOWII Conjecture 392f for all finite graphs with minimum degree at least 2."
+    note: "Self-contained proof and Lean 4 formalization of WOWII Conjecture 392f for all finite simple graphs with delta(G) >= 2. The target conjecture is open in google-deepmind/formal-conjectures (PR #10155 addresses delta(G) >= 3); priority for the delta(G) >= 2 case in the broader graph theory literature has not been exhaustively established and is unknown."
+  - title: "Three short proofs in graph theory"
+    id: "https://doi.org/10.1016/0095-8956(75)90089-1"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series B, Vol. 19, Issue 3, pp. 269-271 (1975)"
+    relationship: "auxiliary"
+    note: "L. Lovasz (1975). Supplies the short inductive proof of the auxiliary Tutte-Berge formula formalized inside GraphConjecture392f.lean."
   - title: "Formal Conjectures: WrittenOnTheWallII.GraphConjecture392f.conjecture392f"
     id: "https://github.com/google-deepmind/formal-conjectures/blob/3ec2912/FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean"
     type: "formalization"
@@ -48,14 +54,14 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Antigravity"]
+      models: ["Gemini (Antigravity-managed; exact model snapshot unavailable)"]
       framework: "Antigravity"
-      tool_setup: "Human-guided AI-assisted mathematical discovery, Python/SAT/SA conjecture exploration, and Lean 4.35.0-rc2 formalization compiled via Lake."
+      tool_setup: "Human-guided AI-assisted mathematical discovery, Python/SAT/SA conjecture exploration, and Lean 4.35.0-rc2 formalization compiled via Lake inside the Antigravity agentic environment."
       cost:
         wall_time: "approx. 6 hours"
         spend_usd: "subscription-based"
         hardware: "local machine"
-      prompting_notes: "Iterative human-in-the-loop proof discovery: starting from Tutte-Berge + maximum cut for delta >= 3, discovering the N(A_2) matching reduction and Phi-maximizing constrained partition to close delta = 2, then formalizing Tutte-Berge and the full proof in Lean 4."
+      prompting_notes: "Iterative human-in-the-loop proof discovery using Gemini via Antigravity for both mathematical discovery (moving from Tutte-Berge + max-cut for delta >= 3 to the N(A_2) matching reduction and Phi-maximizing partition for delta = 2) and Lean 4 formalization of Tutte-Berge and the main theorem."
   spend_usd: "subscription-based"
   notes: "All Lean 4 proofs were kernel-checked with Lean 4.35.0-rc2 (0 errors, 0 warnings, 0 sorry, no linter suppressions, no maxHeartbeats overrides)."
 

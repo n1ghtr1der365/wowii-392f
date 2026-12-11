@@ -27,7 +27,7 @@ $$\gamma_2(G) \le \mu(G) + \mu(G[N(A_2)]) + |X|.$$
 ## Detailed Proof
 
 ### Step 1: Tutte–Berge Barrier
-By the Tutte–Berge formula (proved in `GraphConjecture392f.lean` via Lovász's 1975 short proof using induction on $|V(G)|$, hypomatchable / factor-critical graphs, and Gallai's lemma), there exists $S \subseteq V$ such that
+By the Tutte–Berge formula — formalized in `GraphConjecture392f.lean` following L. Lovász, *"Three short proofs in graph theory"*, *Journal of Combinatorial Theory, Series B* 19(3):269–271 (1975), [doi:10.1016/0095-8956(75)90089-1](https://doi.org/10.1016/0095-8956(75)90089-1) (using induction on $|V(G)|$, hypomatchable / factor-critical graphs, and Gallai's lemma) — there exists $S \subseteq V$ such that
 $$\mu(G) = |S| + \sum_{C \in \mathcal{C}(G - S)} \left\lfloor \frac{|C|}{2} \right\rfloor.$$
 We construct $D = S \cup \bigcup_{C \in \mathcal{C}(G - S)} D_C$, where each $D_C \subseteq C$ is chosen independently per component $C$ so that:
 1. Every $v \in C \setminus D_C$ has at least $2$ neighbors in $S \cup D_C$, and

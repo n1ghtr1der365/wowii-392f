@@ -38,7 +38,7 @@ lake build
 
 See [`PROOF.md`](PROOF.md) for the full mathematical exposition and discovery story. In short:
 
-1. **Self-contained Tutte–Berge formula (`tutte_berge`):** Formalized from scratch via Lovász's (1975) short inductive proof on $|V(G)|$. This yields a Tutte–Berge barrier $S \subseteq V(G)$ such that
+1. **Self-contained Tutte–Berge formula (`tutte_berge`):** Formalized from scratch following L. Lovász's short inductive proof (*"Three short proofs in graph theory"*, *J. Combin. Theory Ser. B* 19(3):269–271, 1975, [doi:10.1016/0095-8956(75)90089-1](https://doi.org/10.1016/0095-8956(75)90089-1)). This yields a Tutte–Berge barrier $S \subseteq V(G)$ such that
    $$\mu(G) = |S| + \sum_{C \in \mathcal{C}(G - S)} \left\lfloor \frac{|C|}{2} \right\rfloor.$$
 2. **Why $\delta \ge 3$ is easy, and where $\delta = 2$ breaks:** For $\delta(G) \ge 3$, a standard maximum-cut bipartition $(P, Q)$ of each component $C$ of $G - S$ forces every vertex to have $\ge 2$ neighbors in $S$ or the opposite side, giving $\gamma_2(G) \le |S| + \sum_C \lfloor |C|/2 \rfloor = \mu(G)$. At $\delta(G) = 2$, degree-2 vertices inside $C$ can sit on the wrong side of a max-cut with only 1 neighbor on the other side.
 3. **Maximum-matching reduction on $N(A_2) \cap C$:** Inside each component $C$ of $G - S$, take a maximum matching $M_C$ of $G[N(A_2) \cap C]$ and remove its endpoints $V(M_C)$ (putting $V(M_C)$ directly into our 2-dominating set, at net cost $|M_C|$ above $\lfloor |V(M_C)|/2 \rfloor = |M_C|$). The remaining set $W = C \setminus V(M_C)$ has $N(A_2) \cap W$ **independent** in $G$.
