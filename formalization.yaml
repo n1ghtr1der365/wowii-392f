@@ -54,14 +54,14 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Gemini (Antigravity-managed; exact model snapshot unavailable)"]
+      models: ["Gemini 4 Neon"]
       framework: "Antigravity"
       tool_setup: "Human-guided AI-assisted mathematical discovery, Python/SAT/SA conjecture exploration, and Lean 4.35.0-rc2 formalization compiled via Lake inside the Antigravity agentic environment."
       cost:
         wall_time: "approx. 6 hours"
         spend_usd: "subscription-based"
         hardware: "local machine"
-      prompting_notes: "Iterative human-in-the-loop proof discovery using Gemini via Antigravity for both mathematical discovery (moving from Tutte-Berge + max-cut for delta >= 3 to the N(A_2) matching reduction and Phi-maximizing partition for delta = 2) and Lean 4 formalization of Tutte-Berge and the main theorem."
+      prompting_notes: "Iterative human-in-the-loop proof discovery using Gemini 4 Neon via Antigravity for both mathematical discovery (moving from Tutte-Berge + max-cut for delta >= 3 to the N(A_2) matching reduction and Phi-maximizing partition for delta = 2) and Lean 4 formalization of Tutte-Berge and the main theorem."
   spend_usd: "subscription-based"
   notes: "All Lean 4 proofs were kernel-checked with Lean 4.35.0-rc2 (0 errors, 0 warnings, 0 sorry, no linter suppressions, no maxHeartbeats overrides)."
 
